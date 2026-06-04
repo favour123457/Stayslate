@@ -270,7 +270,7 @@ function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
 
 function Logo({ size = 36 }: { size?: number }) {
   return (
-    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 48 48" className="dd-logo-mark">
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 48 48" className="ss-logo-mark">
       <rect x="4" y="4" width="40" height="40" rx="8" fill="currentColor" opacity="0.12" />
       <path d="M13 28c6-9 12-9 18 0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
       <path d="M18 24v-5m6 5v-8m6 8v-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -288,7 +288,7 @@ function Field({
   children: ReactNode;
 }) {
   return (
-    <label className="dd-field">
+    <label className="ss-field">
       <span>{label}</span>
       {children}
     </label>
@@ -665,7 +665,7 @@ export default function Home() {
   const copyVerdictLink = () => {
     const winner = caseData ? resolveWinner(caseData) : "guest";
     const txt = [
-      `DwellDocket - Case #${caseId}`,
+      `StaySlate - Case #${caseId}`,
       `Verdict: ${winner === "guest" ? "Guest wins" : "Host wins"}`,
       `Ruling: ${caseData?.verdict || "No ruling text recorded."}`,
       `Site: ${window.location.origin}`,
@@ -677,333 +677,372 @@ export default function Home() {
 
   const myLabel = myRole === "host" ? "Host" : "Guest";
   const otherLabel = myRole === "host" ? "Guest" : "Host";
-  const myTagClass = myRole === "host" ? "dd-host-tag" : "dd-guest-tag";
+  const myTagClass = myRole === "host" ? "ss-host-tag" : "ss-guest-tag";
   const knownRole = Boolean(myRole);
 
   return (
-    <main className="dd-main">
+    <main className="ss-main">
       <style>{`
         *, *::before, *::after { box-sizing: border-box; }
         :root {
-          --paper: #081213;
-          --paper-2: #101d20;
-          --ink: #eef8f6;
-          --ink-soft: #b4c9c5;
-          --muted: #78908b;
-          --line: #21383b;
-          --line-dark: rgba(180, 226, 217, 0.16);
-          --teal: #43d6c8;
-          --teal-2: #9eece3;
-          --red: #ff6b5f;
-          --red-2: #ff958e;
-          --brass: #f0b84d;
-          --blue: #75bbff;
-          --green: #84df8b;
-          --white: #0c181b;
-          --shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
-          --r: 8px;
+          --paper: #020617;
+          --paper-2: #0f172a;
+          --ink: #f8fafc;
+          --ink-soft: #94a3b8;
+          --muted: #64748b;
+          --line: #1e293b;
+          --line-dark: rgba(148, 163, 184, 0.12);
+          --teal: #8b5cf6;
+          --teal-2: #c084fc;
+          --red: #fb7185;
+          --red-2: #fda4af;
+          --brass: #f59e0b;
+          --blue: #38bdf8;
+          --green: #4ade80;
+          --white: #020617;
+          --shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
+          --r: 12px;
         }
 
         body {
           background: var(--paper);
           color: var(--ink);
-          font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+          font-family: "Inter", system-ui, -apple-system, sans-serif;
+          -webkit-font-smoothing: antialiased;
         }
 
-        .dd-main {
+        .ss-main {
           min-height: 100vh;
           background:
-            linear-gradient(115deg, rgba(67,216,200,0.12) 0 1px, transparent 1px 90px),
-            linear-gradient(25deg, rgba(255,107,95,0.08) 0 1px, transparent 1px 120px),
-            radial-gradient(circle at 22% 14%, rgba(67,216,200,0.18), transparent 28%),
-            radial-gradient(circle at 85% 6%, rgba(240,184,77,0.12), transparent 24%),
-            linear-gradient(180deg, #081213 0%, #0b1518 45%, #070d0f 100%);
-          background-size: auto, auto, auto, auto, auto;
+            radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.12), transparent 40%),
+            radial-gradient(circle at 85% 15%, rgba(251, 113, 133, 0.08), transparent 40%),
+            radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.08), transparent 40%),
+            #020617;
+          background-attachment: fixed;
         }
 
         button, input, textarea, select { font: inherit; }
         button { border: 0; }
 
-        .dd-nav {
+        .ss-nav {
           position: sticky;
           top: 0;
           z-index: 20;
           border-bottom: 1px solid var(--line-dark);
-          background: rgba(8, 18, 19, 0.88);
-          backdrop-filter: blur(18px);
+          background: rgba(2, 6, 23, 0.8);
+          backdrop-filter: blur(20px);
         }
 
-        .dd-nav-inner {
-          max-width: 1180px;
+        .ss-nav-inner {
+          max-width: 1200px;
           margin: 0 auto;
-          min-height: 68px;
-          padding: 0 22px;
+          min-height: 72px;
+          padding: 0 24px;
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 18px;
+          gap: 20px;
         }
 
-        .dd-brand {
+        .ss-brand {
           display: flex;
           align-items: center;
-          gap: 12px;
-          color: var(--teal-2);
+          gap: 14px;
+          color: var(--teal);
           cursor: pointer;
           min-width: 0;
         }
 
-        .dd-brand-title {
+        .ss-brand-title {
           display: block;
-          font-family: Georgia, serif;
-          font-size: 1.02rem;
-          font-weight: 700;
-          line-height: 1.1;
+          font-family: "Inter", sans-serif;
+          font-size: 1.25rem;
+          font-weight: 800;
+          letter-spacing: -0.02em;
+          line-height: 1;
           color: var(--ink);
         }
 
-        .dd-brand-sub {
+        .ss-brand-sub {
           display: block;
-          margin-top: 2px;
+          margin-top: 4px;
           color: var(--muted);
-          font-size: 0.72rem;
+          font-size: 0.7rem;
           text-transform: uppercase;
-          letter-spacing: 0.12em;
+          letter-spacing: 0.15em;
+          font-weight: 600;
         }
 
-        .dd-nav-actions {
+        .ss-nav-actions {
           display: flex;
           align-items: center;
-          gap: 10px;
+          gap: 12px;
           flex-wrap: wrap;
           justify-content: flex-end;
         }
 
-        .dd-connection {
+        .ss-connection {
           display: inline-flex;
           align-items: center;
-          gap: 8px;
-          min-height: 36px;
+          gap: 10px;
+          min-height: 40px;
           border: 1px solid var(--line-dark);
           border-radius: 999px;
-          padding: 0 12px;
-          background: rgba(255,255,255,0.06);
+          padding: 0 16px;
+          background: rgba(255,255,255,0.03);
           color: var(--ink-soft);
-          font-family: "SFMono-Regular", Consolas, monospace;
-          font-size: 0.72rem;
+          font-family: "JetBrains Mono", "Fira Code", monospace;
+          font-size: 0.75rem;
           white-space: nowrap;
+          transition: all 0.2s ease;
+        }
+        .ss-connection:hover {
+          background: rgba(255,255,255,0.06);
+          border-color: var(--line);
         }
 
-        .dd-connection-dot {
+        .ss-connection-dot {
           width: 8px;
           height: 8px;
           border-radius: 50%;
           background: var(--green);
-          box-shadow: 0 0 0 4px rgba(38,118,79,0.12);
+          box-shadow: 0 0 12px var(--green);
         }
 
-        .dd-btn {
-          min-height: 42px;
+        .ss-btn {
+          min-height: 44px;
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          gap: 8px;
+          gap: 10px;
           border-radius: var(--r);
-          padding: 0 16px;
+          padding: 0 20px;
           cursor: pointer;
-          font-weight: 760;
-          transition: transform 150ms ease, background 150ms ease, border-color 150ms ease, color 150ms ease;
+          font-weight: 700;
+          transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .dd-btn:disabled {
+        .ss-btn:disabled {
           cursor: not-allowed;
-          opacity: 0.56;
-          transform: none;
+          opacity: 0.4;
+          transform: none !important;
         }
 
-        .dd-btn-primary { background: var(--teal); color: #061112; }
-        .dd-btn-primary:hover { background: var(--teal-2); transform: translateY(-1px); }
-        .dd-btn-danger { background: var(--red); color: #120706; }
-        .dd-btn-danger:hover { background: var(--red-2); transform: translateY(-1px); }
-        .dd-btn-brass { background: var(--brass); color: #140e03; }
-        .dd-btn-brass:hover { background: #946716; transform: translateY(-1px); }
-        .dd-btn-outline {
-          background: rgba(255,255,255,0.06);
+        .ss-btn-primary { background: var(--teal); color: white; box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3); }
+        .ss-btn-primary:hover { background: var(--teal-2); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4); }
+        .ss-btn-danger { background: var(--red); color: white; }
+        .ss-btn-danger:hover { background: var(--red-2); transform: translateY(-2px); }
+        .ss-btn-brass { background: var(--brass); color: white; }
+        .ss-btn-brass:hover { background: #d97706; transform: translateY(-2px); }
+        .ss-btn-outline {
+          background: transparent;
           color: var(--ink);
-          border: 1px solid var(--line-dark);
+          border: 1px solid var(--line);
         }
-        .dd-btn-outline:hover { border-color: rgba(180,226,217,0.34); transform: translateY(-1px); }
-        .dd-btn-ghost {
+        .ss-btn-outline:hover { background: rgba(255,255,255,0.04); border-color: var(--ink-soft); transform: translateY(-2px); }
+        .ss-btn-ghost {
           background: transparent;
           color: var(--ink-soft);
-          min-height: 36px;
-          padding: 0 10px;
+          min-height: 40px;
+          padding: 0 12px;
         }
-        .dd-btn-ghost:hover { color: var(--teal); }
-        .dd-btn-full { width: 100%; }
+        .ss-btn-ghost:hover { color: var(--teal); background: rgba(139, 92, 246, 0.08); }
+        .ss-btn-full { width: 100%; }
 
-        .dd-overlay {
+        .ss-overlay {
           position: fixed;
           inset: 0;
           z-index: 50;
           display: grid;
           place-items: center;
-          padding: 22px;
-          background: rgba(17,24,23,0.72);
-          backdrop-filter: blur(10px);
+          padding: 24px;
+          background: rgba(2, 6, 23, 0.85);
+          backdrop-filter: blur(12px);
         }
 
-        .dd-overlay-box {
-          width: min(420px, 100%);
-          border: 1px solid rgba(255,255,255,0.14);
-          border-radius: 8px;
-          padding: 28px;
-          background: #111817;
+        .ss-overlay-box {
+          width: min(440px, 100%);
+          border: 1px solid var(--line);
+          border-radius: 16px;
+          padding: 32px;
+          background: var(--paper-2);
           color: white;
           box-shadow: var(--shadow);
           text-align: center;
         }
 
         @keyframes sealPulse {
-          0%, 100% { transform: scale(1); opacity: 0.9; }
-          50% { transform: scale(1.05); opacity: 1; }
+          0%, 100% { transform: scale(1); opacity: 0.8; }
+          50% { transform: scale(1.1); opacity: 1; }
         }
 
-        .dd-loader-mark {
+        .ss-loader-mark {
           display: inline-grid;
           place-items: center;
-          width: 62px;
-          height: 62px;
-          margin-bottom: 16px;
-          border-radius: 8px;
-          background: rgba(13,107,99,0.18);
-          color: #8dd8ce;
-          animation: sealPulse 1.4s ease-in-out infinite;
+          width: 72px;
+          height: 72px;
+          margin-bottom: 20px;
+          border-radius: 16px;
+          background: rgba(139, 92, 246, 0.15);
+          color: var(--teal-2);
+          animation: sealPulse 1.5s ease-in-out infinite;
         }
 
-        .dd-overlay-msg {
-          margin: 0 0 8px;
-          line-height: 1.5;
-          font-weight: 720;
+        .ss-overlay-msg {
+          margin: 0 0 10px;
+          line-height: 1.4;
+          font-weight: 800;
+          font-size: 1.25rem;
         }
 
-        .dd-overlay-sub {
+        .ss-overlay-sub {
           margin: 0;
-          color: rgba(255,255,255,0.58);
-          font-size: 0.84rem;
-        }
-
-        .dd-shell {
-          max-width: 1180px;
-          margin: 0 auto;
-          padding: 34px 22px 56px;
-        }
-
-        .dd-page-head {
-          margin-bottom: 22px;
-          display: flex;
-          align-items: end;
-          justify-content: space-between;
-          gap: 16px;
-        }
-
-        .dd-kicker {
-          color: var(--teal);
-          font-size: 0.74rem;
-          font-weight: 850;
-          letter-spacing: 0.13em;
-          text-transform: uppercase;
-        }
-
-        .dd-title {
-          margin: 6px 0 0;
-          font-family: Georgia, serif;
-          font-size: clamp(2rem, 6vw, 4.7rem);
-          line-height: 0.96;
-          max-width: 820px;
-        }
-
-        .dd-subtitle {
-          margin: 14px 0 0;
-          max-width: 660px;
           color: var(--ink-soft);
-          line-height: 1.7;
-          font-size: 1rem;
+          font-size: 0.9rem;
+          line-height: 1.6;
         }
 
-        .dd-dashboard {
+        .ss-shell {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 48px 24px 80px;
+        }
+
+        .ss-page-head {
+          margin-bottom: 40px;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 20px;
+        }
+        @media (min-width: 768px) {
+          .ss-page-head { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+        }
+
+        .ss-kicker {
+          color: var(--teal);
+          font-size: 0.8rem;
+          font-weight: 800;
+          letter-spacing: 0.2em;
+          text-transform: uppercase;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+        .ss-kicker::before {
+          content: "";
+          width: 24px;
+          height: 2px;
+          background: currentColor;
+          border-radius: 2px;
+        }
+
+        .ss-title {
+          margin: 8px 0 0;
+          font-family: "Inter", sans-serif;
+          font-size: clamp(2.5rem, 8vw, 5.5rem);
+          font-weight: 900;
+          line-height: 0.9;
+          letter-spacing: -0.05em;
+          max-width: 900px;
+          color: var(--ink);
+        }
+
+        .ss-subtitle {
+          margin: 20px 0 0;
+          max-width: 600px;
+          color: var(--ink-soft);
+          line-height: 1.6;
+          font-size: 1.125rem;
+          font-weight: 500;
+        }
+
+        .ss-dashboard {
           display: grid;
-          grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
-          gap: 18px;
+          grid-template-columns: 1fr;
+          gap: 24px;
           align-items: start;
         }
+        @media (min-width: 1024px) {
+          .ss-dashboard { grid-template-columns: minmax(0, 1.3fr) minmax(340px, 0.7fr); }
+        }
 
-        .dd-panel {
+        .ss-panel {
           border: 1px solid var(--line-dark);
-          border-radius: 8px;
-          background: rgba(12,24,27,0.78);
-          box-shadow: 0 12px 44px rgba(0,0,0,0.26);
+          border-radius: 16px;
+          background: rgba(15, 23, 42, 0.6);
+          box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+          backdrop-filter: blur(10px);
+          overflow: hidden;
         }
 
-        .dd-intake-panel {
-          min-height: 420px;
-          padding: clamp(22px, 4vw, 38px);
+        .ss-intake-panel {
+          min-height: 480px;
+          padding: clamp(24px, 5vw, 48px);
           background:
-            linear-gradient(135deg, rgba(67,216,200,0.16), transparent 46%),
-            linear-gradient(315deg, rgba(255,107,95,0.12), transparent 42%),
-            rgba(12,24,27,0.86);
-        }
-
-        .dd-intake-actions {
+            radial-gradient(circle at 0% 0%, rgba(139, 92, 246, 0.1), transparent 50%),
+            radial-gradient(circle at 100% 100%, rgba(251, 113, 133, 0.05), transparent 50%),
+            rgba(15, 23, 42, 0.6);
           display: flex;
-          gap: 10px;
-          flex-wrap: wrap;
-          margin-top: 26px;
+          flex-direction: column;
+          justify-content: center;
         }
 
-        .dd-ledger {
+        .ss-intake-actions {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+          margin-top: 32px;
+        }
+
+        .ss-ledger {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: 1px;
-          margin-top: 34px;
+          margin-top: 40px;
           overflow: hidden;
           border: 1px solid var(--line-dark);
-          border-radius: 8px;
+          border-radius: 16px;
           background: var(--line-dark);
         }
 
-        .dd-ledger-cell {
-          min-height: 108px;
-          padding: 18px;
-          background: rgba(13,29,32,0.92);
+        .ss-ledger-cell {
+          min-height: 120px;
+          padding: 24px;
+          background: var(--paper-2);
+          transition: background 0.2s ease;
         }
+        .ss-ledger-cell:hover { background: rgba(30, 41, 59, 0.8); }
 
-        .dd-ledger-num {
+        .ss-ledger-num {
           color: var(--ink);
-          font-family: Georgia, serif;
-          font-size: 1.8rem;
-          font-weight: 700;
+          font-family: "Inter", sans-serif;
+          font-size: 2.25rem;
+          font-weight: 800;
+          letter-spacing: -0.02em;
         }
 
-        .dd-ledger-label {
-          margin-top: 6px;
+        .ss-ledger-label {
+          margin-top: 8px;
           color: var(--muted);
-          font-size: 0.8rem;
-          line-height: 1.45;
+          font-size: 0.875rem;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
         }
 
-        .dd-side-stack {
+        .ss-side-stack {
           display: flex;
           flex-direction: column;
-          gap: 18px;
+          gap: 24px;
         }
 
-        .dd-lookup-panel,
-        .dd-contract-panel {
+        .ss-lookup-panel,
+        .ss-contract-panel {
           padding: 20px;
         }
 
-        .dd-panel-label {
+        .ss-panel-label {
           display: flex;
           align-items: center;
           gap: 8px;
@@ -1014,28 +1053,28 @@ export default function Home() {
           text-transform: uppercase;
         }
 
-        .dd-panel-title {
+        .ss-panel-title {
           margin: 12px 0 8px;
           font-family: Georgia, serif;
           font-size: 1.5rem;
           line-height: 1.1;
         }
 
-        .dd-panel-copy {
+        .ss-panel-copy {
           margin: 0 0 18px;
           color: var(--ink-soft);
           line-height: 1.6;
           font-size: 0.92rem;
         }
 
-        .dd-lookup-row {
+        .ss-lookup-row {
           display: flex;
           gap: 8px;
         }
 
-        .dd-input,
-        .dd-textarea,
-        .dd-select {
+        .ss-input,
+        .ss-textarea,
+        .ss-select {
           width: 100%;
           border: 1px solid rgba(180,226,217,0.18);
           border-radius: 8px;
@@ -1045,28 +1084,28 @@ export default function Home() {
           transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
         }
 
-        .dd-input,
-        .dd-select {
+        .ss-input,
+        .ss-select {
           min-height: 44px;
           padding: 0 13px;
         }
 
-        .dd-textarea {
+        .ss-textarea {
           min-height: 116px;
           padding: 12px 13px;
           line-height: 1.58;
           resize: vertical;
         }
 
-        .dd-input:focus,
-        .dd-textarea:focus,
-        .dd-select:focus {
+        .ss-input:focus,
+        .ss-textarea:focus,
+        .ss-select:focus {
           border-color: var(--teal);
           box-shadow: 0 0 0 4px rgba(13,107,99,0.12);
           background: rgba(255,255,255,0.09);
         }
 
-        .dd-contract-line {
+        .ss-contract-line {
           display: flex;
           align-items: center;
           justify-content: space-between;
@@ -1081,63 +1120,63 @@ export default function Home() {
           font-size: 0.76rem;
         }
 
-        .dd-flow {
+        .ss-flow {
           display: grid;
           grid-template-columns: repeat(4, minmax(0, 1fr));
           gap: 12px;
           margin-top: 18px;
         }
 
-        .dd-step {
+        .ss-step {
           border: 1px solid var(--line-dark);
           border-radius: 8px;
           padding: 16px;
           background: rgba(12,24,27,0.72);
         }
 
-        .dd-step-num {
+        .ss-step-num {
           color: var(--red);
           font-family: "SFMono-Regular", Consolas, monospace;
           font-size: 0.78rem;
           font-weight: 800;
         }
 
-        .dd-step-title {
+        .ss-step-title {
           margin: 10px 0 5px;
           font-weight: 820;
         }
 
-        .dd-step-copy {
+        .ss-step-copy {
           margin: 0;
           color: var(--muted);
           line-height: 1.5;
           font-size: 0.82rem;
         }
 
-        .dd-form-wrap,
-        .dd-verdict-screen {
+        .ss-form-wrap,
+        .ss-verdict-screen {
           max-width: 760px;
           margin: 0 auto;
         }
 
-        .dd-form-hdr {
+        .ss-form-hdr {
           margin-bottom: 18px;
         }
 
-        .dd-form-title {
+        .ss-form-title {
           margin: 6px 0 8px;
           font-family: Georgia, serif;
           font-size: clamp(2rem, 5vw, 3.4rem);
           line-height: 1;
         }
 
-        .dd-form-sub {
+        .ss-form-sub {
           margin: 0;
           color: var(--ink-soft);
           line-height: 1.65;
         }
 
-        .dd-card {
+        .ss-card {
           border: 1px solid var(--line-dark);
           border-radius: 8px;
           padding: clamp(18px, 4vw, 26px);
@@ -1145,12 +1184,12 @@ export default function Home() {
           box-shadow: 0 16px 50px rgba(0,0,0,0.28);
         }
 
-        .dd-card + .dd-card,
-        .dd-vcard + .dd-vcard {
+        .ss-card + .ss-card,
+        .ss-vcard + .ss-vcard {
           margin-top: 14px;
         }
 
-        .dd-field {
+        .ss-field {
           display: flex;
           flex-direction: column;
           gap: 7px;
@@ -1161,32 +1200,32 @@ export default function Home() {
           text-transform: uppercase;
         }
 
-        .dd-field + .dd-field,
-        .dd-field-row + .dd-field,
-        .dd-field + .dd-field-row {
+        .ss-field + .ss-field,
+        .ss-field-row + .ss-field,
+        .ss-field + .ss-field-row {
           margin-top: 15px;
         }
 
-        .dd-field-row {
+        .ss-field-row {
           display: grid;
           grid-template-columns: 1fr 1fr;
           gap: 12px;
         }
 
-        .dd-amount-row {
+        .ss-amount-row {
           display: grid;
           grid-template-columns: 106px 1fr;
           gap: 8px;
         }
 
-        .dd-card-actions {
+        .ss-card-actions {
           display: flex;
           gap: 10px;
           flex-wrap: wrap;
           margin-top: 18px;
         }
 
-        .dd-error {
+        .ss-error {
           margin: 14px 0 0;
           border: 1px solid rgba(180,51,44,0.26);
           border-radius: 8px;
@@ -1197,14 +1236,14 @@ export default function Home() {
           font-size: 0.88rem;
         }
 
-        .dd-role-grid {
+        .ss-role-grid {
           display: grid;
           grid-template-columns: 1fr 1fr;
           gap: 12px;
           margin-bottom: 16px;
         }
 
-        .dd-role-card {
+        .ss-role-card {
           display: flex;
           align-items: flex-start;
           gap: 12px;
@@ -1218,14 +1257,14 @@ export default function Home() {
           cursor: pointer;
         }
 
-        .dd-role-card:hover,
-        .dd-role-active-host,
-        .dd-role-active-guest {
+        .ss-role-card:hover,
+        .ss-role-active-host,
+        .ss-role-active-guest {
           border-color: var(--teal);
           box-shadow: 0 0 0 4px rgba(13,107,99,0.11);
         }
 
-        .dd-role-icon {
+        .ss-role-icon {
           display: grid;
           place-items: center;
           width: 38px;
@@ -1236,54 +1275,54 @@ export default function Home() {
           flex: 0 0 auto;
         }
 
-        .dd-role-title {
+        .ss-role-title {
           display: block;
           font-weight: 840;
           margin-bottom: 4px;
         }
 
-        .dd-role-desc,
-        .dd-role-check,
-        .dd-path-desc {
+        .ss-role-desc,
+        .ss-role-check,
+        .ss-path-desc {
           display: block;
           color: var(--muted);
           line-height: 1.45;
           font-size: 0.84rem;
         }
 
-        .dd-role-check {
+        .ss-role-check {
           color: var(--green);
           margin-top: 8px;
           font-weight: 800;
         }
 
-        .dd-path-grid {
+        .ss-path-grid {
           display: grid;
           grid-template-columns: 1fr 1fr;
           gap: 12px;
         }
 
-        .dd-path-card {
+        .ss-path-card {
           border: 1px solid var(--line-dark);
           border-radius: 8px;
           padding: 16px;
           background: rgba(12,24,27,0.70);
         }
 
-        .dd-path-label {
+        .ss-path-label {
           margin-bottom: 8px;
           color: var(--teal-2);
           font-weight: 850;
         }
 
-        .dd-path-desc {
+        .ss-path-desc {
           margin: 0 0 14px;
         }
 
-        .dd-party-tag,
-        .dd-id-badge,
-        .dd-chip,
-        .dd-chip-agree {
+        .ss-party-tag,
+        .ss-id-badge,
+        .ss-chip,
+        .ss-chip-agree {
           display: inline-flex;
           align-items: center;
           gap: 6px;
@@ -1294,46 +1333,46 @@ export default function Home() {
           font-weight: 800;
         }
 
-        .dd-host-tag {
+        .ss-host-tag {
           border: 1px solid rgba(180,51,44,0.26);
           background: rgba(180,51,44,0.09);
           color: var(--red-2);
         }
 
-        .dd-guest-tag {
+        .ss-guest-tag {
           border: 1px solid rgba(38,93,131,0.26);
           background: rgba(38,93,131,0.09);
           color: var(--blue);
         }
 
-        .dd-id-badge {
+        .ss-id-badge {
           border: 1px solid var(--line-dark);
           background: rgba(255,255,255,0.08);
           color: var(--ink);
         }
 
-        .dd-dispute-context,
-        .dd-share-box,
-        .dd-ready-box,
-        .dd-prev-verdict-box,
-        .dd-appeal-pending-box {
+        .ss-dispute-context,
+        .ss-share-box,
+        .ss-ready-box,
+        .ss-prev-verdict-box,
+        .ss-appeal-pending-box {
           border: 1px solid var(--line-dark);
           border-radius: 8px;
           padding: 15px;
           background: rgba(255,255,255,0.045);
         }
 
-        .dd-dispute-context + .dd-party-tag,
-        .dd-prev-verdict-box + .dd-party-tag,
-        .dd-ready-box + .dd-ready-box {
+        .ss-dispute-context + .ss-party-tag,
+        .ss-prev-verdict-box + .ss-party-tag,
+        .ss-ready-box + .ss-ready-box {
           margin-top: 15px;
         }
 
-        .dd-context-label,
-        .dd-share-label,
-        .dd-status-label,
-        .dd-prev-label,
-        .dd-outcome-label {
+        .ss-context-label,
+        .ss-share-label,
+        .ss-status-label,
+        .ss-prev-label,
+        .ss-outcome-label {
           color: var(--muted);
           font-family: "SFMono-Regular", Consolas, monospace;
           font-size: 0.72rem;
@@ -1342,27 +1381,27 @@ export default function Home() {
           text-transform: uppercase;
         }
 
-        .dd-details-grid {
+        .ss-details-grid {
           display: grid;
           grid-template-columns: 128px 1fr;
           gap: 9px 14px;
           margin-top: 12px;
         }
 
-        .dd-dl {
+        .ss-dl {
           color: var(--muted);
           font-family: "SFMono-Regular", Consolas, monospace;
           font-size: 0.75rem;
         }
 
-        .dd-dv {
+        .ss-dv {
           color: var(--ink-soft);
           line-height: 1.5;
           font-size: 0.9rem;
           overflow-wrap: anywhere;
         }
 
-        .dd-share-id-row {
+        .ss-share-id-row {
           display: flex;
           align-items: center;
           justify-content: space-between;
@@ -1370,65 +1409,65 @@ export default function Home() {
           margin-top: 10px;
         }
 
-        .dd-share-id-num {
+        .ss-share-id-num {
           font-family: Georgia, serif;
           font-size: 2.6rem;
           line-height: 1;
         }
 
-        .dd-instructions {
+        .ss-instructions {
           margin: 15px 0 0;
           padding-left: 20px;
           color: var(--ink-soft);
           line-height: 1.7;
         }
 
-        .dd-status-actions {
+        .ss-status-actions {
           margin-top: 14px;
           display: flex;
           flex-direction: column;
           gap: 10px;
         }
 
-        .dd-status-note {
+        .ss-status-note {
           border-radius: 8px;
           padding: 12px;
           line-height: 1.55;
           font-size: 0.9rem;
         }
 
-        .dd-waiting {
+        .ss-waiting {
           border: 1px solid rgba(180,132,45,0.28);
           background: rgba(180,132,45,0.10);
           color: #77520f;
         }
 
-        .dd-ready {
+        .ss-ready {
           border: 1px solid rgba(38,118,79,0.28);
           background: rgba(38,118,79,0.10);
           color: #1d5e3d;
         }
 
-        .dd-chips {
+        .ss-chips {
           display: flex;
           flex-wrap: wrap;
           gap: 7px;
           margin-top: 12px;
         }
 
-        .dd-chip {
+        .ss-chip {
           border: 1px solid var(--line-dark);
           background: rgba(255,255,255,0.06);
           color: var(--ink-soft);
         }
 
-        .dd-chip-agree {
+        .ss-chip-agree {
           border: 1px solid rgba(38,118,79,0.26);
           background: rgba(38,118,79,0.10);
           color: var(--green);
         }
 
-        .dd-verdict-banner {
+        .ss-verdict-banner {
           position: relative;
           overflow: hidden;
           border-radius: 8px;
@@ -1440,7 +1479,7 @@ export default function Home() {
           box-shadow: var(--shadow);
         }
 
-        .dd-verdict-banner::after {
+        .ss-verdict-banner::after {
           content: "";
           position: absolute;
           inset: 16px;
@@ -1449,8 +1488,8 @@ export default function Home() {
           pointer-events: none;
         }
 
-        .dd-round-badge,
-        .dd-final-badge {
+        .ss-round-badge,
+        .ss-final-badge {
           position: relative;
           z-index: 1;
           display: inline-flex;
@@ -1465,7 +1504,7 @@ export default function Home() {
           font-weight: 850;
         }
 
-        .dd-verdict-winner {
+        .ss-verdict-winner {
           position: relative;
           z-index: 1;
           margin-top: 22px;
@@ -1474,7 +1513,7 @@ export default function Home() {
           line-height: 0.96;
         }
 
-        .dd-verdict-deposit {
+        .ss-verdict-deposit {
           position: relative;
           z-index: 1;
           margin-top: 14px;
@@ -1483,11 +1522,11 @@ export default function Home() {
           line-height: 1.62;
         }
 
-        .dd-verdict-cards {
+        .ss-verdict-cards {
           margin-top: 14px;
         }
 
-        .dd-vcard {
+        .ss-vcard {
           border: 1px solid var(--line-dark);
           border-radius: 8px;
           padding: 18px;
@@ -1495,7 +1534,7 @@ export default function Home() {
           box-shadow: 0 10px 34px rgba(0,0,0,0.24);
         }
 
-        .dd-vcard h3 {
+        .ss-vcard h3 {
           margin: 0 0 10px;
           color: var(--teal-2);
           font-size: 0.78rem;
@@ -1504,43 +1543,43 @@ export default function Home() {
           text-transform: uppercase;
         }
 
-        .dd-vcard p {
+        .ss-vcard p {
           margin: 0;
           color: var(--ink-soft);
           line-height: 1.7;
         }
 
-        .dd-appeal-actions {
+        .ss-appeal-actions {
           display: flex;
           flex-direction: column;
           gap: 10px;
           margin-top: 14px;
         }
 
-        .dd-appeal-note {
+        .ss-appeal-note {
           margin: 0;
           color: var(--muted);
           line-height: 1.55;
           font-size: 0.88rem;
         }
 
-        .dd-outcome-upheld {
+        .ss-outcome-upheld {
           border-color: rgba(38,118,79,0.24);
           background: rgba(38,118,79,0.09);
         }
 
-        .dd-outcome-overturned {
+        .ss-outcome-overturned {
           border-color: rgba(180,132,45,0.26);
           background: rgba(180,132,45,0.11);
         }
 
-        .dd-outcome-result {
+        .ss-outcome-result {
           margin-bottom: 8px;
           font-weight: 850;
           color: var(--ink);
         }
 
-        .dd-footer {
+        .ss-footer {
           max-width: 1180px;
           margin: 0 auto;
           padding: 22px;
@@ -1553,72 +1592,72 @@ export default function Home() {
         }
 
         @media (max-width: 860px) {
-          .dd-dashboard,
-          .dd-flow,
-          .dd-path-grid {
+          .ss-dashboard,
+          .ss-flow,
+          .ss-path-grid {
             grid-template-columns: 1fr;
           }
 
-          .dd-ledger {
+          .ss-ledger {
             grid-template-columns: 1fr;
           }
 
-          .dd-page-head {
+          .ss-page-head {
             align-items: flex-start;
             flex-direction: column;
           }
         }
 
         @media (max-width: 620px) {
-          .dd-nav-inner {
+          .ss-nav-inner {
             align-items: flex-start;
             flex-direction: column;
             padding-top: 14px;
             padding-bottom: 14px;
           }
 
-          .dd-nav-actions {
+          .ss-nav-actions {
             width: 100%;
             justify-content: flex-start;
           }
 
-          .dd-connection {
+          .ss-connection {
             width: 100%;
             justify-content: center;
           }
 
-          .dd-shell {
+          .ss-shell {
             padding: 24px 14px 42px;
           }
 
-          .dd-role-grid,
-          .dd-field-row,
-          .dd-amount-row {
+          .ss-role-grid,
+          .ss-field-row,
+          .ss-amount-row {
             grid-template-columns: 1fr;
           }
 
-          .dd-lookup-row,
-          .dd-share-id-row,
-          .dd-card-actions {
+          .ss-lookup-row,
+          .ss-share-id-row,
+          .ss-card-actions {
             align-items: stretch;
             flex-direction: column;
           }
 
-          .dd-details-grid {
+          .ss-details-grid {
             grid-template-columns: 1fr;
             gap: 4px;
           }
 
-          .dd-title {
+          .ss-title {
             font-size: 2.65rem;
           }
         }
       `}</style>
 
-      <nav className="dd-nav">
-        <div className="dd-nav-inner">
+      <nav className="ss-nav">
+        <div className="ss-nav-inner">
           <div
-            className="dd-brand"
+            className="ss-brand"
             onClick={reset}
             onKeyDown={(event) => {
               if (event.key === "Enter" || event.key === " ") reset();
@@ -1628,33 +1667,33 @@ export default function Home() {
           >
             <Logo size={38} />
             <div>
-              <span className="dd-brand-title">DwellDocket</span>
-              <span className="dd-brand-sub">Deposit case console</span>
+              <span className="ss-brand-title">StaySlate</span>
+              <span className="ss-brand-sub">Deposit case console</span>
             </div>
           </div>
-          <div className="dd-nav-actions">
+          <div className="ss-nav-actions">
             <div
-              className="dd-connection"
+              className="ss-connection"
               title={CONTRACT_READY ? "StudioNet contract configured" : "Set NEXT_PUBLIC_CONTRACT_ADDRESS in .env.local"}
             >
-              <span className="dd-connection-dot" />
+              <span className="ss-connection-dot" />
               {CONTRACT_READY ? "StudioNet live" : "Config needed"}
             </div>
             {signerMode === "wallet" ? (
-              <button className="dd-btn dd-btn-outline" onClick={handleDisconnectWallet} title={signerAddress}>
+              <button className="ss-btn ss-btn-outline" onClick={handleDisconnectWallet} title={signerAddress}>
                 Wallet {shortAddress(signerAddress)}
               </button>
             ) : (
-              <button className="dd-btn dd-btn-outline" onClick={handleConnectWallet}>
+              <button className="ss-btn ss-btn-outline" onClick={handleConnectWallet}>
                 Connect wallet
               </button>
             )}
             {screen !== "home" ? (
-              <button className="dd-btn dd-btn-ghost" onClick={reset}>
+              <button className="ss-btn ss-btn-ghost" onClick={reset}>
                 Back to desk
               </button>
             ) : (
-              <button className="dd-btn dd-btn-primary" onClick={() => setScreen("role_select")}>
+              <button className="ss-btn ss-btn-primary" onClick={() => setScreen("role_select")}>
                 New dispute <Icon name="arrow" />
               </button>
             )}
@@ -1663,74 +1702,74 @@ export default function Home() {
       </nav>
 
       {loading && (
-        <div className="dd-overlay">
-          <div className="dd-overlay-box">
-            <div className="dd-loader-mark">
+        <div className="ss-overlay">
+          <div className="ss-overlay-box">
+            <div className="ss-loader-mark">
               <Logo size={42} />
             </div>
-            <p className="dd-overlay-msg">{loadingMsg}</p>
-            <p className="dd-overlay-sub">Keep this tab open while the transaction settles.</p>
+            <p className="ss-overlay-msg">{loadingMsg}</p>
+            <p className="ss-overlay-sub">Keep this tab open while the transaction settles.</p>
           </div>
         </div>
       )}
 
-      <div className="dd-shell">
+      <div className="ss-shell">
         {screen === "home" && (
           <>
-            <section className="dd-page-head">
+            <section className="ss-page-head">
               <div>
-                <div className="dd-kicker">Connected to GenLayer StudioNet</div>
-                <h1 className="dd-title">Shortlet deposit cases, tracked by AI validators.</h1>
-                <p className="dd-subtitle">
+                <div className="ss-kicker">Connected to GenLayer StudioNet</div>
+                <h1 className="ss-title">Shortlet deposit cases, tracked by AI validators.</h1>
+                <p className="ss-subtitle">
                   Open a record, collect both sides, and route the evidence through the deployed GenLayer contract.
                 </p>
               </div>
             </section>
 
-            <section className="dd-dashboard">
-              <div className="dd-panel dd-intake-panel">
-                <div className="dd-panel-label">
+            <section className="ss-dashboard">
+              <div className="ss-panel ss-intake-panel">
+                <div className="ss-panel-label">
                   <Icon name="scale" /> Case intake
                 </div>
-                <h2 className="dd-panel-title">Build the case file from either side.</h2>
-                <p className="dd-panel-copy">
+                <h2 className="ss-panel-title">Build the case file from either side.</h2>
+                <p className="ss-panel-copy">
                   The first filing creates a case ID. The second party responds with that ID, then either side can trigger the validator decision.
                 </p>
-                <div className="dd-intake-actions">
-                  <button className="dd-btn dd-btn-primary" onClick={() => setScreen("role_select")}>
+                <div className="ss-intake-actions">
+                  <button className="ss-btn ss-btn-primary" onClick={() => setScreen("role_select")}>
                     File a new dispute <Icon name="arrow" />
                   </button>
-                  <button className="dd-btn dd-btn-outline" onClick={() => setScreen("role_select")}>
+                  <button className="ss-btn ss-btn-outline" onClick={() => setScreen("role_select")}>
                     Respond with case ID
                   </button>
                 </div>
 
-                <div className="dd-ledger">
-                  <div className="dd-ledger-cell">
-                    <div className="dd-ledger-num">01</div>
-                    <div className="dd-ledger-label">Create the record with property, deposit, and agreement terms.</div>
+                <div className="ss-ledger">
+                  <div className="ss-ledger-cell">
+                    <div className="ss-ledger-num">01</div>
+                    <div className="ss-ledger-label">Create the record with property, deposit, and agreement terms.</div>
                   </div>
-                  <div className="dd-ledger-cell">
-                    <div className="dd-ledger-num">02</div>
-                    <div className="dd-ledger-label">Host and guest independently seal claims and evidence.</div>
+                  <div className="ss-ledger-cell">
+                    <div className="ss-ledger-num">02</div>
+                    <div className="ss-ledger-label">Host and guest independently seal claims and evidence.</div>
                   </div>
-                  <div className="dd-ledger-cell">
-                    <div className="dd-ledger-num">03</div>
-                    <div className="dd-ledger-label">Request Round 1, accept, or file a single appeal.</div>
+                  <div className="ss-ledger-cell">
+                    <div className="ss-ledger-num">03</div>
+                    <div className="ss-ledger-label">Request Round 1, accept, or file a single appeal.</div>
                   </div>
                 </div>
               </div>
 
-              <div className="dd-side-stack">
-                <div className="dd-panel dd-lookup-panel">
-                  <div className="dd-panel-label">
+              <div className="ss-side-stack">
+                <div className="ss-panel ss-lookup-panel">
+                  <div className="ss-panel-label">
                     <Icon name="file" /> Case lookup
                   </div>
-                  <h2 className="dd-panel-title">Load an existing case.</h2>
-                  <p className="dd-panel-copy">Check status, request a verdict, or review a final decision.</p>
-                  <div className="dd-lookup-row">
+                  <h2 className="ss-panel-title">Load an existing case.</h2>
+                  <p className="ss-panel-copy">Check status, request a verdict, or review a final decision.</p>
+                  <div className="ss-lookup-row">
                     <input
-                      className="dd-input"
+                      className="ss-input"
                       inputMode="numeric"
                       placeholder="Case ID"
                       value={loadId}
@@ -1739,34 +1778,34 @@ export default function Home() {
                         setError("");
                       }}
                     />
-                    <button className="dd-btn dd-btn-danger" onClick={handleHomeLoad}>
+                    <button className="ss-btn ss-btn-danger" onClick={handleHomeLoad}>
                       Check
                     </button>
                   </div>
-                  {error && <p className="dd-error">{error}</p>}
+                  {error && <p className="ss-error">{error}</p>}
                 </div>
 
-                <div className="dd-panel dd-contract-panel">
-                  <div className="dd-panel-label">
+                <div className="ss-panel ss-contract-panel">
+                  <div className="ss-panel-label">
                     <Icon name="link" /> Live contract
                   </div>
-                  <h2 className="dd-panel-title">Connected case engine.</h2>
-                  <p className="dd-panel-copy">Reads and writes use the deployed StudioNet contract configured in the public environment.</p>
-                  <div className="dd-contract-line">
+                  <h2 className="ss-panel-title">Connected case engine.</h2>
+                  <p className="ss-panel-copy">Reads and writes use the deployed StudioNet contract configured in the public environment.</p>
+                  <div className="ss-contract-line">
                     <span>Endpoint</span>
                     <span>{CONTRACT_READY ? "Configured" : "Missing env"}</span>
                   </div>
-                  <div className="dd-contract-line">
+                  <div className="ss-contract-line">
                     <span>{signerMode === "wallet" ? "Wallet" : "Signer"}</span>
                     <span>{signerAddress ? shortAddress(signerAddress) : "Session signer"}</span>
                   </div>
-                  <p className="dd-panel-copy" style={{ marginTop: 12, marginBottom: 0 }}>
+                  <p className="ss-panel-copy" style={{ marginTop: 12, marginBottom: 0 }}>
                     {signerMode === "wallet"
                       ? "Wallet mode is active. Write actions will ask your wallet to sign and send the GenLayer transaction."
                       : "No wallet is connected. The app can still sign writes with a temporary browser-session signer, or you can connect MetaMask above."}
                   </p>
-                  {walletError && <p className="dd-error" style={{ marginTop: 12 }}>{walletError}</p>}
-                  <div className="dd-contract-line">
+                  {walletError && <p className="ss-error" style={{ marginTop: 12 }}>{walletError}</p>}
+                  <div className="ss-contract-line">
                     <span>Network</span>
                     <span>StudioNet</span>
                   </div>
@@ -1774,17 +1813,17 @@ export default function Home() {
               </div>
             </section>
 
-            <section className="dd-flow">
+            <section className="ss-flow">
               {[
                 ["1", "Role", "Pick Host or Guest before filing."],
                 ["2", "Evidence", "Submit facts, messages, photos, receipts, and terms."],
                 ["3", "Verdict", "Run the AI validator decision once both sides are in."],
                 ["4", "Appeal", "One final review can uphold or overturn Round 1."],
               ].map(([n, title, copy]) => (
-                <div className="dd-step" key={n}>
-                  <div className="dd-step-num">Step {n}</div>
-                  <div className="dd-step-title">{title}</div>
-                  <p className="dd-step-copy">{copy}</p>
+                <div className="ss-step" key={n}>
+                  <div className="ss-step-num">Step {n}</div>
+                  <div className="ss-step-title">{title}</div>
+                  <p className="ss-step-copy">{copy}</p>
                 </div>
               ))}
             </section>
@@ -1792,53 +1831,53 @@ export default function Home() {
         )}
 
         {screen === "role_select" && (
-          <div className="dd-form-wrap">
-            <div className="dd-form-hdr">
-              <div className="dd-kicker">Before filing</div>
-              <h2 className="dd-form-title">Choose your role.</h2>
-              <p className="dd-form-sub">The selected role determines which claim method the frontend sends to the contract.</p>
+          <div className="ss-form-wrap">
+            <div className="ss-form-hdr">
+              <div className="ss-kicker">Before filing</div>
+              <h2 className="ss-form-title">Choose your role.</h2>
+              <p className="ss-form-sub">The selected role determines which claim method the frontend sends to the contract.</p>
             </div>
 
-            <div className="dd-role-grid">
+            <div className="ss-role-grid">
               <button
-                className={`dd-role-card ${myRole === "host" ? "dd-role-active-host" : ""}`}
+                className={`ss-role-card ${myRole === "host" ? "ss-role-active-host" : ""}`}
                 onClick={() => {
                   setMyRole("host");
                   setError("");
                 }}
               >
-                <span className="dd-role-icon"><Icon name="home" /></span>
+                <span className="ss-role-icon"><Icon name="home" /></span>
                 <span>
-                  <span className="dd-role-title">Host</span>
-                  <span className="dd-role-desc">Property owner or manager</span>
-                  {myRole === "host" && <span className="dd-role-check">Selected</span>}
+                  <span className="ss-role-title">Host</span>
+                  <span className="ss-role-desc">Property owner or manager</span>
+                  {myRole === "host" && <span className="ss-role-check">Selected</span>}
                 </span>
               </button>
 
               <button
-                className={`dd-role-card ${myRole === "guest" ? "dd-role-active-guest" : ""}`}
+                className={`ss-role-card ${myRole === "guest" ? "ss-role-active-guest" : ""}`}
                 onClick={() => {
                   setMyRole("guest");
                   setError("");
                 }}
               >
-                <span className="dd-role-icon"><Icon name="person" /></span>
+                <span className="ss-role-icon"><Icon name="person" /></span>
                 <span>
-                  <span className="dd-role-title">Guest</span>
-                  <span className="dd-role-desc">Tenant or shortlet guest</span>
-                  {myRole === "guest" && <span className="dd-role-check">Selected</span>}
+                  <span className="ss-role-title">Guest</span>
+                  <span className="ss-role-desc">Tenant or shortlet guest</span>
+                  {myRole === "guest" && <span className="ss-role-check">Selected</span>}
                 </span>
               </button>
             </div>
 
-            {error && <p className="dd-error">{error}</p>}
+            {error && <p className="ss-error">{error}</p>}
 
-            <div className="dd-path-grid">
-              <div className="dd-path-card">
-                <div className="dd-path-label">Open a case</div>
-                <p className="dd-path-desc">Start the record and receive a case ID for the other party.</p>
+            <div className="ss-path-grid">
+              <div className="ss-path-card">
+                <div className="ss-path-label">Open a case</div>
+                <p className="ss-path-desc">Start the record and receive a case ID for the other party.</p>
                 <button
-                  className="dd-btn dd-btn-primary dd-btn-full"
+                  className="ss-btn ss-btn-primary ss-btn-full"
                   onClick={() => {
                     if (!myRole) {
                       setError("Select Host or Guest first.");
@@ -1852,11 +1891,11 @@ export default function Home() {
                 </button>
               </div>
 
-              <div className="dd-path-card">
-                <div className="dd-path-label">Respond to a case</div>
-                <p className="dd-path-desc">Use the ID you received and submit your side.</p>
+              <div className="ss-path-card">
+                <div className="ss-path-label">Respond to a case</div>
+                <p className="ss-path-desc">Use the ID you received and submit your side.</p>
                 <input
-                  className="dd-input"
+                  className="ss-input"
                   inputMode="numeric"
                   placeholder="Enter case ID"
                   value={loadId}
@@ -1865,8 +1904,8 @@ export default function Home() {
                     setError("");
                   }}
                 />
-                <div className="dd-card-actions">
-                  <button className="dd-btn dd-btn-outline dd-btn-full" onClick={handleLoadToRespond}>
+                <div className="ss-card-actions">
+                  <button className="ss-btn ss-btn-outline ss-btn-full" onClick={handleLoadToRespond}>
                     Load and respond
                   </button>
                 </div>
@@ -1876,17 +1915,17 @@ export default function Home() {
         )}
 
         {screen === "create" && (
-          <div className="dd-form-wrap">
-            <div className="dd-form-hdr">
-              <div className="dd-kicker">Step 1 of 2 - Filing as {myLabel}</div>
-              <h2 className="dd-form-title">Open the dispute.</h2>
-              <p className="dd-form-sub">These details become the shared case context for both parties and the validator review.</p>
+          <div className="ss-form-wrap">
+            <div className="ss-form-hdr">
+              <div className="ss-kicker">Step 1 of 2 - Filing as {myLabel}</div>
+              <h2 className="ss-form-title">Open the dispute.</h2>
+              <p className="ss-form-sub">These details become the shared case context for both parties and the validator review.</p>
             </div>
 
-            <div className="dd-card">
+            <div className="ss-card">
               <Field label="Property address">
                 <input
-                  className="dd-input"
+                  className="ss-input"
                   placeholder="12 Adewale Street, Lekki, Lagos"
                   value={propertyAddress}
                   onChange={(e) => setPropertyAddress(e.target.value)}
@@ -1894,14 +1933,14 @@ export default function Home() {
               </Field>
 
               <Field label="Caution fee or deposit">
-                <div className="dd-amount-row">
-                  <select className="dd-select" value={currency} onChange={(e) => setCurrency(e.target.value)}>
+                <div className="ss-amount-row">
+                  <select className="ss-select" value={currency} onChange={(e) => setCurrency(e.target.value)}>
                     {CURRENCIES.map((c) => (
                       <option key={c} value={c}>{c}</option>
                     ))}
                   </select>
                   <input
-                    className="dd-input"
+                    className="ss-input"
                     placeholder="150,000"
                     value={depositAmount}
                     onChange={(e) => setDepositAmount(e.target.value)}
@@ -1909,18 +1948,18 @@ export default function Home() {
                 </div>
               </Field>
 
-              <div className="dd-field-row">
+              <div className="ss-field-row">
                 <Field label="Host name">
-                  <input className="dd-input" placeholder="Mr Bello" value={hostName} onChange={(e) => setHostName(e.target.value)} />
+                  <input className="ss-input" placeholder="Mr Bello" value={hostName} onChange={(e) => setHostName(e.target.value)} />
                 </Field>
                 <Field label="Guest name">
-                  <input className="dd-input" placeholder="Miss Tunde" value={guestName} onChange={(e) => setGuestName(e.target.value)} />
+                  <input className="ss-input" placeholder="Miss Tunde" value={guestName} onChange={(e) => setGuestName(e.target.value)} />
                 </Field>
               </div>
 
               <Field label="Original agreement terms">
                 <textarea
-                  className="dd-textarea"
+                  className="ss-textarea"
                   placeholder="Refund conditions, damage rules, checkout expectations, and any written agreement."
                   value={agreementTerms}
                   onChange={(e) => setAgreementTerms(e.target.value)}
@@ -1928,10 +1967,10 @@ export default function Home() {
                 />
               </Field>
 
-              {error && <p className="dd-error">{error}</p>}
+              {error && <p className="ss-error">{error}</p>}
 
-              <div className="dd-card-actions">
-                <button className="dd-btn dd-btn-primary dd-btn-full" onClick={handleCreateCase}>
+              <div className="ss-card-actions">
+                <button className="ss-btn ss-btn-primary ss-btn-full" onClick={handleCreateCase}>
                   Create case and continue <Icon name="arrow" />
                 </button>
               </div>
@@ -1940,21 +1979,21 @@ export default function Home() {
         )}
 
         {screen === "my_claim" && (
-          <div className="dd-form-wrap">
-            <div className="dd-form-hdr">
-              <div className="dd-kicker">Step 2 of 2 - Case #{caseId}</div>
-              <h2 className="dd-form-title">{myLabel}&apos;s claim.</h2>
-              <p className="dd-form-sub">Submit your side now. Share the case ID after your claim is sealed.</p>
+          <div className="ss-form-wrap">
+            <div className="ss-form-hdr">
+              <div className="ss-kicker">Step 2 of 2 - Case #{caseId}</div>
+              <h2 className="ss-form-title">{myLabel}&apos;s claim.</h2>
+              <p className="ss-form-sub">Submit your side now. Share the case ID after your claim is sealed.</p>
             </div>
 
-            <div className="dd-card">
-              <span className={`dd-party-tag ${myTagClass}`}>
+            <div className="ss-card">
+              <span className={`ss-party-tag ${myTagClass}`}>
                 <Icon name={myRole === "host" ? "home" : "person"} size={15} /> {myLabel}
               </span>
 
               <Field label="Your claim">
                 <textarea
-                  className="dd-textarea"
+                  className="ss-textarea"
                   placeholder={
                     myRole === "host"
                       ? "Explain why the caution fee should be withheld."
@@ -1968,7 +2007,7 @@ export default function Home() {
 
               <Field label="Your evidence">
                 <textarea
-                  className="dd-textarea"
+                  className="ss-textarea"
                   placeholder="List inspection notes, receipts, messages, photos, timestamps, and any other proof."
                   value={myEvidence}
                   onChange={(e) => setMyEvidence(e.target.value)}
@@ -1976,10 +2015,10 @@ export default function Home() {
                 />
               </Field>
 
-              {error && <p className="dd-error">{error}</p>}
+              {error && <p className="ss-error">{error}</p>}
 
-              <div className="dd-card-actions">
-                <button className="dd-btn dd-btn-primary dd-btn-full" onClick={handleMyClaim}>
+              <div className="ss-card-actions">
+                <button className="ss-btn ss-btn-primary ss-btn-full" onClick={handleMyClaim}>
                   Seal my claim <Icon name="shield" />
                 </button>
               </div>
@@ -1988,32 +2027,32 @@ export default function Home() {
         )}
 
         {screen === "respond_claim" && caseData && (
-          <div className="dd-form-wrap">
-            <div className="dd-form-hdr">
-              <div className="dd-kicker">Responding to Case #{caseId} - {myLabel}</div>
-              <h2 className="dd-form-title">Submit your side.</h2>
-              <p className="dd-form-sub">Review the case context, then seal your claim and evidence.</p>
+          <div className="ss-form-wrap">
+            <div className="ss-form-hdr">
+              <div className="ss-kicker">Responding to Case #{caseId} - {myLabel}</div>
+              <h2 className="ss-form-title">Submit your side.</h2>
+              <p className="ss-form-sub">Review the case context, then seal your claim and evidence.</p>
             </div>
 
-            <div className="dd-card">
-              <div className="dd-dispute-context">
-                <div className="dd-context-label">Dispute details</div>
-                <div className="dd-details-grid">
-                  <span className="dd-dl">Property</span><span className="dd-dv">{caseData.property_address}</span>
-                  <span className="dd-dl">Amount</span><span className="dd-dv">{caseData.deposit_amount}</span>
-                  <span className="dd-dl">Host</span><span className="dd-dv">{caseData.host_name}</span>
-                  <span className="dd-dl">Guest</span><span className="dd-dv">{caseData.guest_name}</span>
-                  <span className="dd-dl">Terms</span><span className="dd-dv">{caseData.agreement_terms}</span>
+            <div className="ss-card">
+              <div className="ss-dispute-context">
+                <div className="ss-context-label">Dispute details</div>
+                <div className="ss-details-grid">
+                  <span className="ss-dl">Property</span><span className="ss-dv">{caseData.property_address}</span>
+                  <span className="ss-dl">Amount</span><span className="ss-dv">{caseData.deposit_amount}</span>
+                  <span className="ss-dl">Host</span><span className="ss-dv">{caseData.host_name}</span>
+                  <span className="ss-dl">Guest</span><span className="ss-dv">{caseData.guest_name}</span>
+                  <span className="ss-dl">Terms</span><span className="ss-dv">{caseData.agreement_terms}</span>
                 </div>
               </div>
 
-              <span className={`dd-party-tag ${myTagClass}`}>
+              <span className={`ss-party-tag ${myTagClass}`}>
                 <Icon name={myRole === "host" ? "home" : "person"} size={15} /> {myLabel} response
               </span>
 
               <Field label="Your claim">
                 <textarea
-                  className="dd-textarea"
+                  className="ss-textarea"
                   placeholder={
                     myRole === "guest"
                       ? "Explain why the caution fee should be refunded."
@@ -2027,7 +2066,7 @@ export default function Home() {
 
               <Field label="Your evidence">
                 <textarea
-                  className="dd-textarea"
+                  className="ss-textarea"
                   placeholder="List the evidence the validators should consider."
                   value={myEvidence}
                   onChange={(e) => setMyEvidence(e.target.value)}
@@ -2035,10 +2074,10 @@ export default function Home() {
                 />
               </Field>
 
-              {error && <p className="dd-error">{error}</p>}
+              {error && <p className="ss-error">{error}</p>}
 
-              <div className="dd-card-actions">
-                <button className="dd-btn dd-btn-primary dd-btn-full" onClick={handleRespondClaim}>
+              <div className="ss-card-actions">
+                <button className="ss-btn ss-btn-primary ss-btn-full" onClick={handleRespondClaim}>
                   Submit response <Icon name="shield" />
                 </button>
               </div>
@@ -2047,39 +2086,39 @@ export default function Home() {
         )}
 
         {screen === "status" && (
-          <div className="dd-form-wrap">
+          <div className="ss-form-wrap">
             {caseStatus === "waiting_other" && (
               <>
-                <div className="dd-form-hdr">
-                  <div className="dd-kicker">Case #{caseId} - Waiting</div>
-                  <h2 className="dd-form-title">Claim sealed.</h2>
-                  <p className="dd-form-sub">
+                <div className="ss-form-hdr">
+                  <div className="ss-kicker">Case #{caseId} - Waiting</div>
+                  <h2 className="ss-form-title">Claim sealed.</h2>
+                  <p className="ss-form-sub">
                     {knownRole ? `Share this ID with the ${otherLabel}.` : "The other party has not responded yet."}
                   </p>
                 </div>
 
-                <div className="dd-card">
-                  <div className="dd-share-box">
-                    <div className="dd-share-label">Case ID</div>
-                    <div className="dd-share-id-row">
-                      <div className="dd-share-id-num">#{caseId}</div>
-                      <button className="dd-btn dd-btn-outline" onClick={copyCaseId}>
+                <div className="ss-card">
+                  <div className="ss-share-box">
+                    <div className="ss-share-label">Case ID</div>
+                    <div className="ss-share-id-row">
+                      <div className="ss-share-id-num">#{caseId}</div>
+                      <button className="ss-btn ss-btn-outline" onClick={copyCaseId}>
                         <Icon name={copied ? "check" : "copy"} /> {copied ? "Copied" : "Copy ID"}
                       </button>
                     </div>
                   </div>
 
                   {knownRole && (
-                    <ol className="dd-instructions">
+                    <ol className="ss-instructions">
                       <li>Send the ID to the {otherLabel}.</li>
                       <li>They select {otherLabel}, enter the ID, and respond.</li>
                       <li>Once both sides are in, request the validator verdict.</li>
                     </ol>
                   )}
 
-                  <div className="dd-status-actions">
+                  <div className="ss-status-actions">
                     <button
-                      className="dd-btn dd-btn-primary dd-btn-full"
+                      className="ss-btn ss-btn-primary ss-btn-full"
                       disabled={statusChecking}
                       onClick={async () => {
                         setCheckResult(null);
@@ -2090,47 +2129,47 @@ export default function Home() {
                     </button>
 
                     {checkResult === "not_yet" && (
-                      <div className="dd-status-note dd-waiting">
+                      <div className="ss-status-note ss-waiting">
                         No response is recorded yet for the other party.
                       </div>
                     )}
                     {checkResult === "ready" && (
-                      <div className="dd-status-note dd-ready">
+                      <div className="ss-status-note ss-ready">
                         Both sides are recorded. You can request the verdict.
                       </div>
                     )}
                   </div>
 
-                  {error && <p className="dd-error">{error}</p>}
+                  {error && <p className="ss-error">{error}</p>}
                 </div>
               </>
             )}
 
             {caseStatus === "ready_verdict" && (
               <>
-                <div className="dd-form-hdr">
-                  <div className="dd-kicker">Case #{caseId} - Ready</div>
-                  <h2 className="dd-form-title">Request the verdict.</h2>
-                  <p className="dd-form-sub">Both sides are sealed. The next write call triggers the AI validator review.</p>
+                <div className="ss-form-hdr">
+                  <div className="ss-kicker">Case #{caseId} - Ready</div>
+                  <h2 className="ss-form-title">Request the verdict.</h2>
+                  <p className="ss-form-sub">Both sides are sealed. The next write call triggers the AI validator review.</p>
                 </div>
 
-                <div className="dd-card">
-                  <div className="dd-ready-box">
-                    <div className="dd-status-label">Validator round</div>
-                    <p className="dd-panel-copy" style={{ marginTop: 8, marginBottom: 0 }}>
+                <div className="ss-card">
+                  <div className="ss-ready-box">
+                    <div className="ss-status-label">Validator round</div>
+                    <p className="ss-panel-copy" style={{ marginTop: 8, marginBottom: 0 }}>
                       The contract reads both claims and evidence, then records a Round 1 winner, verdict, and reasoning.
                     </p>
-                    <div className="dd-chips">
+                    <div className="ss-chips">
                       {["Independent review", "Majority outcome", "Appeal enabled", "Onchain record"].map((c) => (
-                        <span key={c} className="dd-chip">{c}</span>
+                        <span key={c} className="ss-chip">{c}</span>
                       ))}
                     </div>
                   </div>
 
-                  {error && <p className="dd-error">{error}</p>}
+                  {error && <p className="ss-error">{error}</p>}
 
-                  <div className="dd-card-actions">
-                    <button className="dd-btn dd-btn-danger dd-btn-full" onClick={handleRequestVerdict}>
+                  <div className="ss-card-actions">
+                    <button className="ss-btn ss-btn-danger ss-btn-full" onClick={handleRequestVerdict}>
                       Request AI verdict <Icon name="spark" />
                     </button>
                   </div>
@@ -2145,43 +2184,43 @@ export default function Home() {
           const iWon = myRole ? winner === myRole : false;
 
           return (
-            <div className="dd-verdict-screen">
-              <div className="dd-verdict-banner">
-                <div className="dd-round-badge">
+            <div className="ss-verdict-screen">
+              <div className="ss-verdict-banner">
+                <div className="ss-round-badge">
                   <Icon name="scale" size={15} /> Round 1 verdict - Case #{caseData.case_id}
                 </div>
-                <div className="dd-verdict-winner">{winner === "guest" ? "Guest wins" : "Host wins"}</div>
-                <div className="dd-verdict-deposit">{caseData.verdict || "No verdict text was recorded."}</div>
+                <div className="ss-verdict-winner">{winner === "guest" ? "Guest wins" : "Host wins"}</div>
+                <div className="ss-verdict-deposit">{caseData.verdict || "No verdict text was recorded."}</div>
               </div>
 
-              <div className="dd-verdict-cards">
-                <div className="dd-vcard">
+              <div className="ss-verdict-cards">
+                <div className="ss-vcard">
                   <h3>Ruling</h3>
                   <p>{caseData.verdict || "No ruling text recorded."}</p>
                 </div>
 
-                <div className="dd-vcard">
+                <div className="ss-vcard">
                   <h3>Reasoning</h3>
                   <p>{caseData.reasoning || "No reasoning recorded."}</p>
                 </div>
 
-                <div className="dd-vcard">
+                <div className="ss-vcard">
                   <h3>Case details</h3>
-                  <div className="dd-details-grid">
-                    <span className="dd-dl">Property</span><span className="dd-dv">{caseData.property_address}</span>
-                    <span className="dd-dl">Caution fee</span><span className="dd-dv">{caseData.deposit_amount}</span>
-                    <span className="dd-dl">Host</span><span className="dd-dv">{caseData.host_name}</span>
-                    <span className="dd-dl">Guest</span><span className="dd-dv">{caseData.guest_name}</span>
+                  <div className="ss-details-grid">
+                    <span className="ss-dl">Property</span><span className="ss-dv">{caseData.property_address}</span>
+                    <span className="ss-dl">Caution fee</span><span className="ss-dv">{caseData.deposit_amount}</span>
+                    <span className="ss-dl">Host</span><span className="ss-dv">{caseData.host_name}</span>
+                    <span className="ss-dl">Guest</span><span className="ss-dv">{caseData.guest_name}</span>
                   </div>
                 </div>
 
-                <div className="dd-vcard">
+                <div className="ss-vcard">
                   <h3>Next action</h3>
                   {!myRole && (
-                    <div className="dd-appeal-actions">
-                      <p className="dd-appeal-note">Select your role before accepting or appealing this verdict.</p>
+                    <div className="ss-appeal-actions">
+                      <p className="ss-appeal-note">Select your role before accepting or appealing this verdict.</p>
                       <button
-                        className="dd-btn dd-btn-outline dd-btn-full"
+                        className="ss-btn ss-btn-outline ss-btn-full"
                         onClick={() => {
                           setLoadId(String(caseData.case_id));
                           setScreen("role_select");
@@ -2193,18 +2232,18 @@ export default function Home() {
                   )}
 
                   {myRole && iWon && (
-                    <div className="dd-status-note dd-ready">
+                    <div className="ss-status-note ss-ready">
                       You won Round 1. The other party may accept or file the single appeal.
                     </div>
                   )}
 
                   {myRole && !iWon && (
-                    <div className="dd-appeal-actions">
-                      <p className="dd-appeal-note">You lost Round 1. You can appeal once, or accept the result as final.</p>
-                      <button className="dd-btn dd-btn-danger dd-btn-full" onClick={() => setScreen("appeal")}>
+                    <div className="ss-appeal-actions">
+                      <p className="ss-appeal-note">You lost Round 1. You can appeal once, or accept the result as final.</p>
+                      <button className="ss-btn ss-btn-danger ss-btn-full" onClick={() => setScreen("appeal")}>
                         File appeal <Icon name="sync" />
                       </button>
-                      <button className="dd-btn dd-btn-primary dd-btn-full" onClick={handleAcceptVerdict}>
+                      <button className="ss-btn ss-btn-primary ss-btn-full" onClick={handleAcceptVerdict}>
                         Accept and lock final <Icon name="check" />
                       </button>
                     </div>
@@ -2216,30 +2255,30 @@ export default function Home() {
         })()}
 
         {screen === "appeal" && caseData && (
-          <div className="dd-form-wrap">
-            <div className="dd-form-hdr">
-              <div className="dd-kicker">Round 2 - Case #{caseId}</div>
-              <h2 className="dd-form-title">File your appeal.</h2>
-              <p className="dd-form-sub">The appellate panel receives the full record plus your grounds for appeal.</p>
+          <div className="ss-form-wrap">
+            <div className="ss-form-hdr">
+              <div className="ss-kicker">Round 2 - Case #{caseId}</div>
+              <h2 className="ss-form-title">File your appeal.</h2>
+              <p className="ss-form-sub">The appellate panel receives the full record plus your grounds for appeal.</p>
             </div>
 
-            <div className="dd-card">
-              <div className="dd-prev-verdict-box">
-                <div className="dd-prev-label">Round 1 verdict</div>
-                <div className="dd-details-grid">
-                  <span className="dd-dl">Winner</span><span className="dd-dv">{resolveWinner(caseData) === "guest" ? "Guest" : "Host"}</span>
-                  <span className="dd-dl">Ruling</span><span className="dd-dv">{caseData.round1_verdict}</span>
-                  <span className="dd-dl">Reasoning</span><span className="dd-dv">{caseData.round1_reasoning}</span>
+            <div className="ss-card">
+              <div className="ss-prev-verdict-box">
+                <div className="ss-prev-label">Round 1 verdict</div>
+                <div className="ss-details-grid">
+                  <span className="ss-dl">Winner</span><span className="ss-dv">{resolveWinner(caseData) === "guest" ? "Guest" : "Host"}</span>
+                  <span className="ss-dl">Ruling</span><span className="ss-dv">{caseData.round1_verdict}</span>
+                  <span className="ss-dl">Reasoning</span><span className="ss-dv">{caseData.round1_reasoning}</span>
                 </div>
               </div>
 
-              <span className={`dd-party-tag ${myTagClass}`}>
+              <span className={`ss-party-tag ${myTagClass}`}>
                 <Icon name={myRole === "host" ? "home" : "person"} size={15} /> Appealing as {myLabel}
               </span>
 
               <Field label="Grounds for appeal">
                 <textarea
-                  className="dd-textarea"
+                  className="ss-textarea"
                   placeholder="What did Round 1 miss, misunderstand, or weigh incorrectly?"
                   value={appealReason}
                   onChange={(e) => setAppealReason(e.target.value)}
@@ -2247,14 +2286,14 @@ export default function Home() {
                 />
               </Field>
 
-              <div className="dd-status-note dd-waiting" style={{ marginTop: 15 }}>
+              <div className="ss-status-note ss-waiting" style={{ marginTop: 15 }}>
                 This is the only appeal. Round 2 locks the final result onchain.
               </div>
 
-              {error && <p className="dd-error">{error}</p>}
+              {error && <p className="ss-error">{error}</p>}
 
-              <div className="dd-card-actions">
-                <button className="dd-btn dd-btn-brass dd-btn-full" onClick={handleFileAppeal}>
+              <div className="ss-card-actions">
+                <button className="ss-btn ss-btn-brass ss-btn-full" onClick={handleFileAppeal}>
                   Submit appeal <Icon name="arrow" />
                 </button>
               </div>
@@ -2263,34 +2302,34 @@ export default function Home() {
         )}
 
         {screen === "appeal_pending" && caseData && (
-          <div className="dd-form-wrap">
-            <div className="dd-form-hdr">
-              <div className="dd-kicker">Case #{caseId} - Appeal filed</div>
-              <h2 className="dd-form-title">Resolve the appeal.</h2>
-              <p className="dd-form-sub">Either party can trigger the final appellate review.</p>
+          <div className="ss-form-wrap">
+            <div className="ss-form-hdr">
+              <div className="ss-kicker">Case #{caseId} - Appeal filed</div>
+              <h2 className="ss-form-title">Resolve the appeal.</h2>
+              <p className="ss-form-sub">Either party can trigger the final appellate review.</p>
             </div>
 
-            <div className="dd-card">
-              <div className="dd-appeal-pending-box">
-                <div className="dd-status-label">Appeal record</div>
-                <div className="dd-details-grid">
-                  <span className="dd-dl">Filed by</span><span className="dd-dv">{caseData.appeal_party === "host" ? "Host" : "Guest"}</span>
-                  <span className="dd-dl">Grounds</span><span className="dd-dv">{caseData.appeal_reason}</span>
-                  <span className="dd-dl">Round 1</span><span className="dd-dv">{caseData.round1_verdict}</span>
+            <div className="ss-card">
+              <div className="ss-appeal-pending-box">
+                <div className="ss-status-label">Appeal record</div>
+                <div className="ss-details-grid">
+                  <span className="ss-dl">Filed by</span><span className="ss-dv">{caseData.appeal_party === "host" ? "Host" : "Guest"}</span>
+                  <span className="ss-dl">Grounds</span><span className="ss-dv">{caseData.appeal_reason}</span>
+                  <span className="ss-dl">Round 1</span><span className="ss-dv">{caseData.round1_verdict}</span>
                 </div>
               </div>
 
-              <div className="dd-ready-box" style={{ marginTop: 15 }}>
-                <div className="dd-status-label">Final review</div>
-                <p className="dd-panel-copy" style={{ marginTop: 8, marginBottom: 0 }}>
+              <div className="ss-ready-box" style={{ marginTop: 15 }}>
+                <div className="ss-status-label">Final review</div>
+                <p className="ss-panel-copy" style={{ marginTop: 8, marginBottom: 0 }}>
                   The contract asks the appellate panel to uphold or overturn Round 1 and explain the decision.
                 </p>
               </div>
 
-              {error && <p className="dd-error">{error}</p>}
+              {error && <p className="ss-error">{error}</p>}
 
-              <div className="dd-card-actions">
-                <button className="dd-btn dd-btn-brass dd-btn-full" onClick={handleResolveAppeal}>
+              <div className="ss-card-actions">
+                <button className="ss-btn ss-btn-brass ss-btn-full" onClick={handleResolveAppeal}>
                   Run final review <Icon name="spark" />
                 </button>
               </div>
@@ -2304,61 +2343,61 @@ export default function Home() {
           const wasOverturned = caseData.appeal_outcome === "overturned";
 
           return (
-            <div className="dd-verdict-screen">
-              <div className="dd-verdict-banner">
-                <div className="dd-final-badge">
+            <div className="ss-verdict-screen">
+              <div className="ss-verdict-banner">
+                <div className="ss-final-badge">
                   <Icon name="shield" size={15} /> Final - Locked onchain
                 </div>
-                <div className="dd-verdict-winner">{winner === "guest" ? "Guest wins" : "Host wins"}</div>
-                <div className="dd-verdict-deposit">{caseData.verdict || "No verdict text was recorded."}</div>
+                <div className="ss-verdict-winner">{winner === "guest" ? "Guest wins" : "Host wins"}</div>
+                <div className="ss-verdict-deposit">{caseData.verdict || "No verdict text was recorded."}</div>
               </div>
 
-              <div className="dd-verdict-cards">
-                <div className="dd-vcard">
+              <div className="ss-verdict-cards">
+                <div className="ss-vcard">
                   <h3>Final ruling</h3>
                   <p>{caseData.verdict || "No ruling text recorded."}</p>
                 </div>
 
-                <div className="dd-vcard">
+                <div className="ss-vcard">
                   <h3>Final reasoning</h3>
                   <p>{caseData.reasoning || "No reasoning recorded."}</p>
                 </div>
 
                 {wasAppealed && (
-                  <div className={`dd-vcard ${wasOverturned ? "dd-outcome-overturned" : "dd-outcome-upheld"}`}>
-                    <div className="dd-outcome-label">Appeal outcome</div>
-                    <div className="dd-outcome-result">
+                  <div className={`ss-vcard ${wasOverturned ? "ss-outcome-overturned" : "ss-outcome-upheld"}`}>
+                    <div className="ss-outcome-label">Appeal outcome</div>
+                    <div className="ss-outcome-result">
                       {wasOverturned ? "Round 1 overturned" : "Round 1 upheld"}
                     </div>
                     <p>{caseData.appeal_address || "No appeal explanation recorded."}</p>
                   </div>
                 )}
 
-                <div className="dd-vcard">
+                <div className="ss-vcard">
                   <h3>Case details</h3>
-                  <div className="dd-details-grid">
-                    <span className="dd-dl">Property</span><span className="dd-dv">{caseData.property_address}</span>
-                    <span className="dd-dl">Caution fee</span><span className="dd-dv">{caseData.deposit_amount}</span>
-                    <span className="dd-dl">Host</span><span className="dd-dv">{caseData.host_name}</span>
-                    <span className="dd-dl">Guest</span><span className="dd-dv">{caseData.guest_name}</span>
-                    <span className="dd-dl">Rounds</span><span className="dd-dv">{wasAppealed ? "2 with appeal" : "1 accepted"}</span>
+                  <div className="ss-details-grid">
+                    <span className="ss-dl">Property</span><span className="ss-dv">{caseData.property_address}</span>
+                    <span className="ss-dl">Caution fee</span><span className="ss-dv">{caseData.deposit_amount}</span>
+                    <span className="ss-dl">Host</span><span className="ss-dv">{caseData.host_name}</span>
+                    <span className="ss-dl">Guest</span><span className="ss-dv">{caseData.guest_name}</span>
+                    <span className="ss-dl">Rounds</span><span className="ss-dv">{wasAppealed ? "2 with appeal" : "1 accepted"}</span>
                   </div>
                 </div>
 
-                <div className="dd-vcard">
+                <div className="ss-vcard">
                   <h3>Share</h3>
-                  <p>Both parties can reopen this result with Case ID <span className="dd-id-badge">#{caseData.case_id}</span>.</p>
-                  <div className="dd-card-actions">
-                    <button className="dd-btn dd-btn-outline" onClick={copyVerdictLink}>
+                  <p>Both parties can reopen this result with Case ID <span className="ss-id-badge">#{caseData.case_id}</span>.</p>
+                  <div className="ss-card-actions">
+                    <button className="ss-btn ss-btn-outline" onClick={copyVerdictLink}>
                       <Icon name={verdictCopied ? "check" : "copy"} /> {verdictCopied ? "Copied" : "Copy summary"}
                     </button>
-                    <button className="dd-btn dd-btn-ghost" onClick={() => window.print()}>
+                    <button className="ss-btn ss-btn-ghost" onClick={() => window.print()}>
                       Print
                     </button>
                   </div>
                 </div>
 
-                <button className="dd-btn dd-btn-primary" onClick={reset}>
+                <button className="ss-btn ss-btn-primary" onClick={reset}>
                   File another dispute <Icon name="arrow" />
                 </button>
               </div>
@@ -2367,8 +2406,8 @@ export default function Home() {
         })()}
       </div>
 
-      <footer className="dd-footer">
-        <span>DwellDocket</span>
+      <footer className="ss-footer">
+        <span>StaySlate</span>
         <span>StudioNet case engine</span>
       </footer>
     </main>

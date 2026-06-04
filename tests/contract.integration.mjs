@@ -112,7 +112,7 @@ test("optional write smoke creates and reads a real case", async (t) => {
 
   const { account, client } = makeClient();
   const address = getConfiguredAddress();
-  const marker = `DwellDocket smoke ${Date.now()}`;
+  const marker = `StaySlate smoke ${Date.now()}`;
   const before = Number(
     await client.readContract({
       address,

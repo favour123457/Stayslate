@@ -1,4 +1,4 @@
-# DwellDocket
+# StaySlate
 
 > AI-powered shortlet deposit case resolution built on GenLayer
 
@@ -8,7 +8,7 @@
 
 ## What It Does
 
-DwellDocket lets hosts and guests organize shortlet deposit disputes into an onchain case file. Both parties submit claims and evidence, then GenLayer validators read the record and deliver a verdict. One appeal round is available before the result is locked permanently onchain.
+StaySlate lets hosts and guests organize shortlet deposit disputes into an onchain case file. Both parties submit claims and evidence, then GenLayer validators read the record and deliver a verdict. One appeal round is available before the result is locked permanently onchain.
 
 **Flow:**
 1. Host creates a case (property, deposit amount, lease terms)
@@ -34,8 +34,8 @@ DwellDocket lets hosts and guests organize shortlet deposit disputes into an onc
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/dwell-docket.git
-cd dwell-docket
+git clone https://github.com/YOUR_USERNAME/stay-slate.git
+cd stay-slate
 npm install
 ```
 
@@ -138,7 +138,7 @@ vercel --prod
 ## Project Structure
 
 ```
-dwell-docket/
+stay-slate/
 ├── app/
 │   ├── layout.tsx          # Root layout + metadata + SEO
 │   └── page.tsx            # Full app (all screens in one file)
